@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hải Triều Employee Care — Đề xuất đồng hành</title>
+<style>
+  :root{--red:#c40d2e;--red-d:#9a0a24;--red-s:#fbe6ea;--ink:#1a1a1a;--mute:#666;--line:#e6e6e6}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:15.5px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:1120px;margin:0 auto;padding:28px 18px 56px}
+  header{border-top:6px solid var(--red);padding-top:16px}
+  h1{font-size:27px;line-height:1.25;margin:0 0 6px}
+  h1 span{color:var(--red)}
+  .sub{color:var(--mute);margin:0;max-width:760px}
+  sup a{color:var(--red);text-decoration:none;font-size:11px;font-weight:700}
+  h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media screen and (max-width:980px){.row4{grid-template-columns:1fr 1fr}}
+  @media screen and (max-width:760px){.row2,.row4{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h3{margin:0 0 2px;font-size:16px}
+  .card .k{font-size:13px;color:var(--mute);margin:0 0 8px}
+  .card svg{display:block;width:100%;height:auto;max-width:440px;margin:6px auto 0}
+  .ck{list-style:none;margin:6px 0 0;padding:0}
+  .ck li{position:relative;padding:3px 0 3px 24px}
+  .ck li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border:1.6px solid var(--red);border-radius:3px;background:#fff}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:8px 9px;border-bottom:1px solid var(--line)}
+  th{background:var(--red);color:#fff;font-weight:600}
+  tr:last-child td{border-bottom:0}
+  .mx{min-width:860px;table-layout:fixed;font-size:12.5px}
+  .mx th{font-size:12.5px;line-height:1.3}
+  .mx th small{display:block;font-weight:400;opacity:.85;font-size:11px}
+  .mx td{border-right:1px solid var(--line)}
+  .mx td:last-child{border-right:0}
+  .mx td.rh{background:var(--red-s);color:var(--red-d);font-weight:700;width:128px;font-size:12.5px}
+  .mx td.rh small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+  .mx th:first-child{width:128px}
+  .mx td ul{margin:0;padding:0;list-style:none}
+  .mx td li{margin:0 0 5px;padding-left:10px;position:relative;line-height:1.35}
+  .mx td li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .mx td.e{background:#fafafa}
+  .mx .band td{background:#fff;color:var(--ink);font-size:13px}
+  .b{display:inline-block;font-size:10px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:4px;padding:0 4px;margin-left:3px;vertical-align:1px}
+  .lg{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+  .flowstrip{display:flex;align-items:stretch;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+  .flowstrip div{flex:1;min-width:170px;background:var(--red-s);border-radius:8px;padding:8px 10px;font-size:13.5px}
+  .flowstrip div b{display:block;color:var(--red-d)}
+  .flowstrip span{align-self:center;color:var(--red);font-weight:700}
+  .six{display:grid;grid-template-columns:96px repeat(3,1fr);gap:8px;min-width:820px}
+  .six .h{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:7px 10px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .six .h small{display:block;font-weight:400;opacity:.85;font-size:11px}
+  .six .rh{background:var(--red-s);color:var(--red-d);font-weight:700;font-size:13px;padding:8px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .six .rh small{font-weight:400;color:var(--mute);font-size:11px}
+  .src6{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.4}
+  .src6 b{display:flex;align-items:center;gap:7px;font-size:14px;margin-bottom:4px}
+  .src6 b i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;text-align:center;font-size:12.5px;line-height:22px}
+  .src6 .q{color:var(--ink);font-style:italic;margin:0 0 5px}
+  .src6 .has{font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+  .src6 ul{margin:2px 0 0;padding-left:15px}
+  .src6 li{margin:0 0 2px}
+  .hint{display:none;font-size:12px;color:var(--mute);margin:0 0 6px}
+  @media screen and (max-width:760px){
+    .hint{display:block}
+    .flowstrip span{display:none}
+    .six{grid-template-columns:1fr;min-width:0}
+    .six .h,.six>div:empty{display:none}
+    .six .rh{flex-direction:row;gap:8px;padding:6px 10px}
+  }
+  .ev{border-top:4px solid var(--red)}
+  .ev .n{font-size:34px;font-weight:800;color:var(--red);line-height:1.1}
+  .ev p{margin:6px 0 0;font-size:14px}
+  .opt{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .opt:last-child{border-bottom:0}
+  .opt i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;text-align:center;font-size:13px;line-height:22px;font-weight:700}
+  .pick{background:var(--red-s);border-radius:8px;padding:6px 10px;font-size:13.5px;margin-top:8px}
+  footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;color:var(--mute);font-size:12.5px}
+  footer a{color:var(--red)}
+  footer ol{margin:4px 0 8px;padding-left:18px}
+  @page{size:A4 landscape;margin:12mm}
+  @media print{
+    html{zoom:.78}
+    .row2{grid-template-columns:1fr 1fr!important}
+    .row4{grid-template-columns:repeat(4,1fr)!important}
+    .six{grid-template-columns:96px repeat(3,1fr)!important}
+    .six .h{display:flex!important}
+    .flowstrip span{display:block!important}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:13.5px}
+    main{max-width:none;padding:0}
+    .scroll{overflow:visible}
+    .mx,.six{min-width:0}
+    .card,.ev,.opt,tr,.src6,.flowstrip div{break-inside:avoid}
+    h2{break-after:avoid}
+    .hint{display:none!important}
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Hải Triều <span>Employee Care</span><br>Chăm sóc nhân sự từ lúc vào đến lúc rời công ty</h1>
+  <p class="sub">Một khung chung để gắn những gì Hải Triều đã làm thành một hệ thống chăm sóc nhất quán cho mọi nhân viên, cửa hàng và văn phòng.</p>
+</header>
+
+<h2>Toàn cảnh</h2>
+<div class="row2">
+  <div class="card">
+    <h3>Vì sao đầu tư vào nhân sự<sup><a href="#n1">1</a></sup></h3>
+    <svg viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chuỗi từ Employee Care đến doanh thu bền">
+      <defs><marker id="u1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c40d2e"/></marker></defs>
+      <style>
+        .t{font:600 14px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#1a1a1a}
+        .s{font:400 12px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#666}
+        .tw{font:600 14px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#fff}
+        .sw{font:400 12px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#f7c5cd}
+        .a{font:600 11.5px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#c40d2e}
+      </style>
+      <rect x="6" y="6" width="348" height="52" rx="10" fill="#c40d2e"/>
+      <text class="tw" x="22" y="29"><tspan x="22">Doanh thu và lợi nhuận bền</tspan><tspan class="sw" x="22" dy="18">kết quả cuối</tspan></text>
+      <line x1="30" y1="86" x2="30" y2="64" stroke="#c40d2e" stroke-width="1.6" marker-end="url(#u1)"/><text class="a" x="42" y="79">đến từ</text>
+      <rect x="6" y="92" width="348" height="52" rx="10" fill="#fff" stroke="#e6e6e6"/>
+      <text class="t" x="22" y="115"><tspan x="22">Khách hàng an tâm, hài lòng</tspan><tspan class="s" x="22" dy="18">“Quyền được an tâm” trọn vẹn tại mỗi cửa hàng</tspan></text>
+      <line x1="30" y1="172" x2="30" y2="150" stroke="#c40d2e" stroke-width="1.6" marker-end="url(#u1)"/><text class="a" x="42" y="165">đến từ</text>
+      <rect x="6" y="178" width="348" height="52" rx="10" fill="#fff" stroke="#e6e6e6"/>
+      <text class="t" x="22" y="201"><tspan x="22">Nhân viên ở lâu, làm việc hiệu quả</tspan><tspan class="s" x="22" dy="18">tuyển dụng, hành chính, đào tạo bớt gánh nặng</tspan></text>
+      <line x1="30" y1="258" x2="30" y2="236" stroke="#c40d2e" stroke-width="1.6" marker-end="url(#u1)"/><text class="a" x="42" y="251">đến từ</text>
+      <rect x="6" y="264" width="348" height="52" rx="10" fill="#fff" stroke="#e6e6e6"/>
+      <text class="t" x="22" y="287"><tspan x="22">Nhân viên hài lòng và gắn bó</tspan><tspan class="s" x="22" dy="18">đo bằng khảo sát và dữ liệu nghỉ việc</tspan></text>
+      <line x1="30" y1="344" x2="30" y2="322" stroke="#c40d2e" stroke-width="1.6" marker-end="url(#u1)"/><text class="a" x="42" y="337">đến từ</text>
+      <rect x="6" y="350" width="348" height="26" rx="8" fill="#fbe6ea" stroke="#c40d2e" stroke-width="1.5"/>
+      <text class="t" x="22" y="368">EMPLOYEE CARE</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>Bốn bước, mỗi bước có đầu ra</h3>
+    <svg viewBox="0 0 360 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bốn bước và đầu ra">
+      <style>
+        .t{font:600 14px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#1a1a1a}
+        .s{font:400 12px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#666}
+        .o{font:600 12px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#c40d2e}
+        .w{font:600 15px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#fff}
+      </style>
+      <g>
+        <rect x="6" y="6" width="348" height="84" rx="10" fill="#fff" stroke="#e6e6e6"/><rect x="6" y="6" width="8" height="84" rx="4" fill="#c40d2e"/>
+        <circle cx="36" cy="48" r="14" fill="#c40d2e"/><text x="36" y="53.5" text-anchor="middle" class="w">1</text>
+        <text class="t" x="62" y="32"><tspan x="62">Chẩn đoán hiện trạng</tspan><tspan class="s" x="62" dy="20">Khảo sát sáu nguồn, rà số liệu, phỏng vấn</tspan><tspan class="o" x="62" dy="18">→ Báo cáo nguyên nhân, việc ưu tiên</tspan></text>
+        <rect x="6" y="98" width="348" height="84" rx="10" fill="#fff" stroke="#e6e6e6"/><rect x="6" y="98" width="8" height="84" rx="4" fill="#c40d2e"/>
+        <circle cx="36" cy="140" r="14" fill="#c40d2e"/><text x="36" y="145.5" text-anchor="middle" class="w">2</text>
+        <text class="t" x="62" y="124"><tspan x="62">Thiết kế hệ thống</tspan><tspan class="s" x="62" dy="20">Chương trình theo sáu nguồn, vai trò, chỉ số</tspan><tspan class="o" x="62" dy="18">→ Bộ thiết kế, mô tả công việc</tspan></text>
+        <rect x="6" y="190" width="348" height="84" rx="10" fill="#fff" stroke="#e6e6e6"/><rect x="6" y="190" width="8" height="84" rx="4" fill="#c40d2e"/>
+        <circle cx="36" cy="232" r="14" fill="#c40d2e"/><text x="36" y="237.5" text-anchor="middle" class="w">3</text>
+        <text class="t" x="62" y="216"><tspan x="62">Chạy thử</tspan><tspan class="s" x="62" dy="20">Đào tạo người phụ trách, thử 1–2 chương trình</tspan><tspan class="o" x="62" dy="18">→ Kết quả thử, kế hoạch mở rộng</tspan></text>
+        <rect x="6" y="282" width="348" height="84" rx="10" fill="#fff" stroke="#e6e6e6"/><rect x="6" y="282" width="8" height="84" rx="4" fill="#c40d2e"/>
+        <circle cx="36" cy="324" r="14" fill="#c40d2e"/><text x="36" y="329.5" text-anchor="middle" class="w">4</text>
+        <text class="t" x="62" y="308"><tspan x="62">Bàn giao</tspan><tspan class="s" x="62" dy="20">Tài liệu, công cụ, đào tạo quản lý</tspan><tspan class="o" x="62" dy="18">→ Đội Hải Triều tự vận hành</tspan></text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<h2>Khung Employee Care: chăm sóc gì, vào lúc nào</h2>
+<div class="card">
+  <p class="k" style="margin-bottom:10px">Cột là vòng đời nhân viên<sup><a href="#n2">2</a></sup>. Hàng là năm nhóm chăm sóc trong tổng đãi ngộ<sup><a href="#n3">3</a></sup>, trong đó nhóm sức khoẻ và đời sống theo năm yếu tố well-being<sup><a href="#n4">4</a></sup>. Nội dung từng ô là những gì Hải Triều đã công bố<sup><a href="#n5">5</a></sup>.</p>
+  <p class="hint">Vuốt ngang để xem hết bảng</p>
+  <div class="scroll"><table class="mx">
+    <tr>
+      <th></th>
+      <th>1 · Thu hút, tuyển dụng<small>Attract, Hire</small></th>
+      <th>2 · Hội nhập<small>Onboard</small></th>
+      <th>3 · Gắn kết, hiệu suất<small>Engage, Perform</small></th>
+      <th>4 · Phát triển<small>Develop</small></th>
+      <th>5 · Rời đi<small>Depart</small></th>
+    </tr>
+    <tr>
+      <td class="rh">Đãi ngộ<small>Compensation</small></td>
+      <td><ul><li>Cam kết lương thưởng công bằng</li></ul></td>
+      <td class="e"></td>
+      <td><ul><li>Chia sẻ lợi nhuận tháng, quý, năm <span class="b">CH</span></li></ul></td>
+      <td class="e"></td><td class="e"></td>
+    </tr>
+    <tr>
+      <td class="rh">Phúc lợi<small>Benefits</small></td>
+      <td class="e"></td><td class="e"></td>
+      <td><ul><li>Bảo hiểm sức khoẻ PTI <span class="b">CH</span></li><li>12 ngày phép, cứ 3 năm thêm 1 ngày <span class="b">CH</span></li><li>Tri ân đấng sinh thành <span class="b">CH</span><span class="b">VP</span></li></ul></td>
+      <td class="e"></td><td class="e"></td>
+    </tr>
+    <tr>
+      <td class="rh">Sức khoẻ, đời sống<small>Well-being</small></td>
+      <td class="e"></td><td class="e"></td>
+      <td><ul><li>Quỹ Comfort <span class="b">VP</span></li><li>3 khung giờ làm, WFH 3 ngày mỗi tháng <span class="b">VP</span></li><li>Company Tour tự chọn cách nghỉ ngơi</li></ul></td>
+      <td class="e"></td><td class="e"></td>
+    </tr>
+    <tr>
+      <td class="rh">Nghề nghiệp<small>Careers</small></td>
+      <td><ul><li>Chương trình riêng cho chuyên gia, người mới đi làm, sinh viên, học nghề</li></ul></td>
+      <td><ul><li>Onboarding 90 ngày với leader, mentor, buddy <span class="b">VP</span></li></ul></td>
+      <td><ul><li>OKR <span class="b">VP</span></li><li>Chuẩn phục vụ 5C, huấn luyện định kỳ <span class="b">CH</span></li></ul></td>
+      <td><ul><li>Lộ trình Smile Deliverer, Happy Maker, Brand Ambassador <span class="b">CH</span></li><li>Quỹ Masteri, LOPOS, 20% thời gian cho dự án <span class="b">VP</span></li></ul></td>
+      <td class="e"></td>
+    </tr>
+    <tr>
+      <td class="rh">Ghi nhận<small>Recognition</small></td>
+      <td class="e"></td><td class="e"></td>
+      <td><ul><li>Thank You Box <span class="b">VP</span></li><li>Quà đồng hồ cá nhân hoá mốc 3, 6, 9 năm <span class="b">CH</span></li><li>Lễ ra quân hằng năm <span class="b">CH</span></li></ul></td>
+      <td class="e"></td><td class="e"></td>
+    </tr>
+    <tr class="band">
+      <td class="rh">Chạy xuyên suốt</td>
+      <td colspan="5"><b>Quản lý trực tiếp</b> là người thực hiện chăm sóc mỗi ngày: Brand Ambassador ở cửa hàng, leader ở văn phòng<sup><a href="#n6">6</a></sup> &nbsp;·&nbsp; <b>Lắng nghe</b>: khảo sát, phỏng vấn, phản hồi hai chiều, và quay lại nói cho nhân viên biết đã làm gì</td>
+    </tr>
+  </table></div>
+  <p class="lg"><span class="b">CH</span> bài đăng về khối cửa hàng &nbsp; <span class="b">VP</span> bài đăng về khối văn phòng (Marketing). Ô trống: điểm chạm hai bên cùng rà ở bước chẩn đoán, để mọi nhân viên ở mọi khối đều được chăm sóc như nhau.</p>
+</div>
+
+<h2>Tạo động lực: sáu nguồn ảnh hưởng</h2>
+<div class="card">
+  <p class="k" style="margin-bottom:10px">Khung sáu nguồn ảnh hưởng<sup><a href="#n9">9</a></sup>: hành vi của một người đổi khi có cả động lực (muốn làm) và năng lực (làm được), đến từ chính họ, từ đồng đội và từ công ty. Dùng khung này vừa để khảo sát, vừa để thiết kế.</p>
+  <div class="flowstrip">
+    <div><b>1 · Kết quả đo được</b>Nhân viên gắn bó, ở lại</div><span>→</span>
+    <div><b>2 · Hành vi then chốt</b>Tìm ở bước chẩn đoán, bằng dữ liệu và phỏng vấn</div><span>→</span>
+    <div><b>3 · Tác động đủ sáu nguồn</b>Không chỉ dựa vào một nguồn</div>
+  </div>
+  <div class="scroll" style="border:0"><div class="six">
+    <div></div>
+    <div class="h">Từ cá nhân<small>nguồn 1, 2</small></div>
+    <div class="h">Từ đồng đội<small>nguồn 3, 4</small></div>
+    <div class="h">Từ công ty, hệ thống<small>nguồn 5, 6</small></div>
+
+    <div class="rh">Muốn làm<small>Động lực</small></div>
+    <div class="src6"><b><i>1</i>Thích việc mình làm</b><p class="q">“Tôi thấy việc mình làm có ý nghĩa và tôi thích làm.”</p><span class="has">Hải Triều đã có</span><ul><li>Danh xưng Smile Deliverer gắn với “Quyền được an tâm” <span class="b">CH</span></li><li>20% thời gian cho dự án yêu thích <span class="b">VP</span></li></ul></div>
+    <div class="src6"><b><i>3</i>Đồng đội khuyến khích</b><p class="q">“Đồng đội và quản lý khen điều đúng, nhắc điều chưa đúng.”</p><span class="has">Hải Triều đã có</span><ul><li>Thank You Box <span class="b">VP</span></li><li>Văn hoá yêu thương, Gala Dinner, lễ ra quân</li></ul></div>
+    <div class="src6"><b><i>5</i>Làm tốt thì nhận được gì</b><p class="q">“Làm tốt thì được ghi nhận và hưởng lợi rõ ràng, công bằng.”</p><span class="has">Hải Triều đã có</span><ul><li>Chia sẻ lợi nhuận <span class="b">CH</span></li><li>Lộ trình lên Brand Ambassador <span class="b">CH</span></li><li>Quà đồng hồ mốc 3, 6, 9 năm <span class="b">CH</span></li></ul></div>
+
+    <div class="rh">Làm được<small>Năng lực</small></div>
+    <div class="src6"><b><i>2</i>Đủ năng lực làm tốt</b><p class="q">“Tôi được đào tạo đủ để làm tốt việc.”</p><span class="has">Hải Triều đã có</span><ul><li>Chuẩn phục vụ 5C, huấn luyện định kỳ <span class="b">CH</span></li><li>Quỹ Masteri, LOPOS, kho khoá học online <span class="b">VP</span></li></ul></div>
+    <div class="src6"><b><i>4</i>Đồng đội giúp được</b><p class="q">“Khi gặp khó, tôi biết hỏi ai và được giúp ngay.”</p><span class="has">Hải Triều đã có</span><ul><li>Leader, mentor, buddy trong 90 ngày đầu <span class="b">VP</span></li><li>Quỹ Comfort san sẻ khi cần <span class="b">VP</span></li></ul></div>
+    <div class="src6"><b><i>6</i>Công cụ, quy trình hỗ trợ</b><p class="q">“Công cụ, quy trình, lịch làm việc giúp tôi làm đúng một cách dễ dàng.”</p><span class="has">Hải Triều đã có</span><ul><li>Bộ công cụ AI cấp sẵn từ ngày đầu <span class="b">VP</span></li><li>3 khung giờ làm, WFH 3 ngày mỗi tháng <span class="b">VP</span></li></ul></div>
+  </div></div>
+  <p class="lg">Khảo sát ở bước 1 hỏi nhân viên theo sáu nhóm câu hỏi này và cho điểm từng nhóm, theo khối, theo cửa hàng. Nguồn nào điểm thấp nhất thì thiết kế chương trình vào nguồn đó trước. Cột “đã có” lấy từ những gì Hải Triều đã công bố.</p>
+</div>
+
+<h2>Nghiên cứu nói gì về giữ chân</h2>
+<div class="row4">
+  <div class="card ev"><div class="n">52%</div><p>nhân viên nghỉ tự nguyện cho rằng quản lý hoặc tổ chức có thể đã làm gì đó để giữ họ lại<sup><a href="#n7">7</a></sup></p></div>
+  <div class="card ev"><div class="n">≥70%</div><p>chênh lệch về mức gắn kết giữa các đội là do quản lý trực tiếp<sup><a href="#n6">6</a></sup></p></div>
+  <div class="card ev"><div class="n">0,5–2×</div><p>lương năm là chi phí thay thế một nhân viên<sup><a href="#n7">7</a></sup></p></div>
+  <div class="card ev"><div class="n">Lương</div><p>chỉ là yếu tố nền: thiếu thì bất mãn, đủ rồi cũng không tự tạo động lực. Động lực đến từ thành tựu, ghi nhận, công việc, trách nhiệm, thăng tiến<sup><a href="#n8">8</a></sup></p></div>
+</div>
+
+<h2>Chẩn đoán và cơ cấu</h2>
+<div class="row2">
+  <div class="card">
+    <h3>Bước chẩn đoán kiểm sáu điều</h3>
+    <div class="scroll" style="margin-top:8px"><table>
+      <tr><th>Kiểm</th><th>Để ưu tiên</th></tr>
+      <tr><td><ul class="ck"><li>Nguồn ảnh hưởng nào đang yếu nhất, ở từng khối</li></ul></td><td>Chương trình đúng nguồn</td></tr>
+      <tr><td><ul class="ck"><li>Nghỉ việc tập trung ở nhóm thâm niên nào</li></ul></td><td>Tuyển đúng, hội nhập</td></tr>
+      <tr><td><ul class="ck"><li>Cửa hàng, quản lý nào có khác biệt</li></ul></td><td>Năng lực quản lý</td></tr>
+      <tr><td><ul class="ck"><li>Nhân viên thấy đường đi lên và thu nhập ra sao</li></ul></td><td>Lộ trình, đãi ngộ</td></tr>
+      <tr><td><ul class="ck"><li>Cửa hàng và văn phòng nhận gì, khác nhau chỗ nào</li></ul></td><td>Chuẩn chung cho hai khối</td></tr>
+      <tr><td><ul class="ck"><li>Khảo sát dẫn tới hành động nào</li></ul></td><td>Vòng lắng nghe, phản hồi</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Vị trí Employee Care nằm đâu</h3>
+    <div class="opt"><i>A</i><span><b>Trong Hành chính và Nhân sự.</b> Gần dữ liệu lương, chấm công. Cần quyền làm việc với cửa hàng trưởng.</span></div>
+    <div class="opt"><i>B</i><span><b>Báo cáo thẳng Ban điều hành.</b> Đủ quyền điều phối. Xa dữ liệu vận hành.</span></div>
+    <div class="opt"><i>C</i><span><b>Như A, Ban điều hành bảo trợ theo quý.</b> Giữ dữ liệu như A, có sức nặng như B. Cần người bảo trợ cụ thể.</span></div>
+    <p class="pick">Đề xuất: C, chốt sau chẩn đoán.</p>
+  </div>
+</div>
+
+<h2>Hình thức hợp tác</h2>
+<div class="scroll"><table>
+  <tr><th style="width:26%">Cách</th><th>Phần việc</th><th style="width:26%">Hải Triều</th></tr>
+  <tr><td><b>1 · Thiết kế, bàn giao</b></td><td>Chẩn đoán, thiết kế hệ thống, bàn giao tài liệu và công cụ</td><td>Có người nhận và vận hành</td></tr>
+  <tr><td><b>2 · Thiết kế, đào tạo người nội bộ</b></td><td>Như cách 1, thêm đào tạo người phụ trách đến khi tự chạy được</td><td>Tuyển hoặc bổ nhiệm người phụ trách</td></tr>
+  <tr><td><b>3 · Đồng hành định kỳ, từng hạng mục</b></td><td>Cố vấn định kỳ; làm từng hạng mục như khảo sát, lộ trình phát triển, đào tạo cửa hàng trưởng</td><td>Vận hành hằng ngày</td></tr>
+</table></div>
+<p class="pick" style="display:inline-block">Gợi ý: giai đoạn đầu kết hợp cách 1 và 2, sau đó dùng cách 3 khi có bài toán chuyên sâu.</p>
+
+<h2>Buổi gặp, khoảng 60 đến 90 phút</h2>
+<div class="row2">
+  <div class="card">
+    <h3>Câu hỏi để chốt phạm vi bước 1</h3>
+    <ul class="ck">
+      <li>Điều gì khiến chị muốn làm việc này lúc này?</li>
+      <li>Vấn đề chị thấy rõ nhất hiện nay là gì?</li>
+      <li>Sau 6 đến 12 tháng, chị muốn thấy điều gì khác đi?</li>
+      <li>Vị trí này báo cáo cho ai, quyết định những việc gì?</li>
+      <li>Tuyển người mới hay bổ nhiệm người đang có?</li>
+      <li>Ai cùng chị quyết định?</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Nếu có sẵn, chị cho xem trước</h3>
+    <ul class="ck">
+      <li>Tỷ lệ nghỉ việc 12 tháng gần nhất</li>
+      <li>Kết quả khảo sát nhân viên gần nhất</li>
+      <li>Sơ đồ tổ chức hiện tại</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Chi phí</h2>
+<div class="scroll"><table>
+  <tr><th style="width:34%">Cách</th><th>Cách tính phí</th></tr>
+  <tr><td><b>1 · Thiết kế, bàn giao</b></td><td>Theo dự án, thanh toán theo mốc nghiệm thu</td></tr>
+  <tr><td><b>2 · Thiết kế, đào tạo người nội bộ</b></td><td>Theo dự án, gồm chương trình đào tạo người phụ trách, thanh toán theo mốc nghiệm thu</td></tr>
+  <tr><td><b>3 · Đồng hành định kỳ, từng hạng mục</b></td><td>Phí cố vấn theo tháng; hạng mục chuyên sâu báo giá riêng</td></tr>
+</table></div>
+<p style="margin-top:8px">Mức phí cụ thể sẽ gửi chị sau buổi gặp, khi hai bên đã thống nhất phạm vi và đầu ra.</p>
+
+<footer>
+  <b>Nguồn</b>
+  <ol>
+    <li id="n1">Heskett, Jones, Loveman, Sasser, Schlesinger (1994). Putting the Service-Profit Chain to Work. <i>Harvard Business Review</i>, 72(2).</li>
+    <li id="n2">Gallup, Employee Life Cycle: Attract, Hire, Onboard, Engage, Perform, Develop, Depart. <a href="https://www.gallup.com/workplace/323573/employee-experience-and-workplace-culture.aspx">gallup.com</a>.</li>
+    <li id="n3">WorldatWork, Total Rewards Model (2023): compensation, benefits, well-being, careers, recognition. <a href="https://go.worldatwork.org/TotalRewardsModelGuide.html">worldatwork.org</a></li>
+    <li id="n4">Rath, T., Harter, J. (2010). <i>Wellbeing: The Five Essential Elements</i>, Gallup: career, social, financial, physical, community. <a href="https://www.gallup.com/workplace/237020/five-essential-elements-well.aspx">gallup.com</a></li>
+    <li id="n5">Đồng Hồ Hải Triều, trang tuyển dụng: <a href="https://tuyendung.donghohaitrieu.com/">Giới thiệu</a>; <a href="https://tuyendung.donghohaitrieu.com/ban-tin-hai-trieu/smile-deliverer-chuyen-gia-tu-van-full-time.html">Smile Deliverer</a>; <a href="https://tuyendung.donghohaitrieu.com/ban-tin-hai-trieu/van-hoa-xanh-ngoc.html">Văn hoá Xanh Ngọc</a>; <a href="https://tuyendung.donghohaitrieu.com/ban-tin-hai-trieu/hai-trieu-company-tour-2026.html">Company Tour 2026</a>.</li>
+    <li id="n6">Gallup, <i>State of the American Manager</i>. <a href="https://news.gallup.com/businessjournal/182792/managers-account-variance-employee-engagement.aspx">gallup.com</a></li>
+    <li id="n7">Gallup, This Fixable Problem Costs U.S. Businesses $1 Trillion. <a href="https://www.gallup.com/workplace/247391/fixable-problem-costs-businesses-trillion.aspx">gallup.com</a></li>
+    <li id="n8">Herzberg, F. (1968). One More Time: How Do You Motivate Employees? <i>Harvard Business Review</i>.</li>
+    <li id="n9">Patterson, K., Grenny, J., Maxfield, D., McMillan, R., Switzler, A. (2008; tái bản 2013). <i>Influencer: The New Science of Leading Change</i>. McGraw-Hill.</li>
+  </ol>
+  Bản v5, 14/12/2026.
+</footer>
+</main>
+</body>
+</html>
